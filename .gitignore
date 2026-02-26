@@ -1,0 +1,4 @@
+miniterminal
+build/
+.env
+.DS_Store

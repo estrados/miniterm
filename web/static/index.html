@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>miniterminal</title>
+  <link rel="stylesheet" href="/css/xterm.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div id="app">
+    <aside id="sidebar">
+      <div class="sidebar-header">
+        <span class="sidebar-title">Sessions</span>
+        <button id="btn-new-session" title="New session">+</button>
+      </div>
+      <ul id="session-list"></ul>
+    </aside>
+    <div id="terminal-area"></div>
+  </div>
+
+  <header id="appbar">
+    <button id="hamburger" title="Toggle sidebar">&#9776;</button>
+    <span class="appbar-title">miniterminal</span>
+  </header>
+  <div id="sidebar-overlay"></div>
+
+  <div id="new-session-modal" class="modal-backdrop">
+    <div class="modal">
+      <h3>New Session</h3>
+      <div class="modal-field">
+        <label for="session-mode">Mode</label>
+        <select id="session-mode">
+          <option value="local">Local Shell</option>
+          <option value="ssh">SSH</option>
+        </select>
+      </div>
+      <div id="ssh-fields" class="modal-field" style="display:none">
+        <label for="ssh-user">User</label>
+        <input type="text" id="ssh-user" placeholder="root">
+        <label for="ssh-host">Host</label>
+        <input type="text" id="ssh-host" placeholder="10.0.0.1">
+      </div>
+      <div class="modal-actions">
+        <button id="modal-cancel" class="btn-secondary">Cancel</button>
+        <button id="modal-connect" class="btn-primary">Connect</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/xterm.js"></script>
+  <script src="/js/xterm-addon-fit.js"></script>
+  <script src="/js/terminal.js"></script>
+</body>
+</html>
